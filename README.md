@@ -1,4 +1,4 @@
-# WeChat Linux 4.1.1 Anti-Revoke Patch
+# WeChat Linux Anti-Revoke Patch
 
 Experimental anti-revoke byte patch for the official Linux WeChat 4.1.1
 AppImage on x86-64 Linux.
@@ -41,6 +41,21 @@ original  0f 84 dd 00 00 00
 patched   e9 de 00 00 00 90
 ```
 
+## Prepare The AppDir
+
+Extract the AppImage before using this patch. The scripts currently expect
+the extracted AppDir at:
+
+```text
+/tmp/wechat-antirevoke-work/squashfs-root
+```
+
+The target executable must exist at:
+
+```text
+/tmp/wechat-antirevoke-work/squashfs-root/opt/wechat/wechat
+```
+
 ## Usage
 
 Run from this repository directory:
@@ -65,6 +80,10 @@ Restore the full original binary from backup:
 ./wechat_antirevoke.sh restore
 ```
 
+`restore` copies the full original backup over the patched ELF. The lower
+level `revert` action in `wechat_antirevoke_patch.py` is also available for
+rolling back only this byte patch.
+
 ## Notes
 
 The default target is:
@@ -79,8 +98,21 @@ The default backup is:
 /tmp/wechat-antirevoke-work/squashfs-root/opt/wechat/wechat.orig
 ```
 
-Do not patch `/opt/wechat-appimage/wechat-appimage.AppImage` directly.
-Test with an extracted AppDir first.
+Do not patch `/opt/wechat-appimage/wechat-appimage.AppImage` directly. Test
+with an extracted AppDir first. The system launcher `/usr/bin/wechat` remains
+unchanged unless you deliberately replace or repackage the AppImage yourself.
+
+## Repository Hygiene
+
+Do not commit or upload:
+
+- WeChat AppImages
+- extracted `squashfs-root` directories
+- patched `wechat` ELF files
+- `.orig` or `.bak` backups
+- logs
+
+The `.gitignore` is written to keep these files out of the repository.
 
 See `WECHAT_ANTIREVOKE_NOTES.md` for reverse-engineering notes and rejected
 candidate details.
