@@ -1,0 +1,12 @@
+*.AppImage
+*.bak
+*.log
+*.orig
+*.pkg.tar.zst
+*.so
+*.tar.gz
+wechat
+squashfs-root/
+pkg/
+src/
+__pycache__/
